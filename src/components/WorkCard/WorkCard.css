@@ -1,0 +1,130 @@
+/* 外层容器 - 用于卡片和预览图的布局 */
+.work-card-container {
+    position: relative;
+    display: inline-block;
+    margin: 15px;
+}
+
+/* 原有卡片样式保持不变 */
+.work-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 300px;
+    z-index: 2;
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.work-image-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.work-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.work-card:hover .work-image {
+    transform: scale(1.05);
+}
+
+.work-info {
+    padding: 20px;
+}
+
+.work-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.work-description {
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.work-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #95a5a6;
+}
+
+/* 大图预览基础样式 */
+.large-preview {
+    position: absolute;
+    top: 0;
+    z-index: 10;
+    width: 450px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    background: white;
+    padding: 15px;
+    animation: slideIn 0.3s ease forwards;
+    opacity: 0;
+}
+
+/* 右侧预览样式 */
+.right-preview {
+    left: 100%;
+    margin-left: 20px;
+    transform: translateX(-10px);
+}
+
+/* 左侧预览样式 */
+.left-preview {
+    right: 100%;
+    margin-right: 20px;
+    transform: translateX(10px);
+}
+
+/* 大图动画 */
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 大图样式 */
+.large-preview-image {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .large-preview {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .work-meta {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .work-card {
+        width: 100%;
+    }
+}

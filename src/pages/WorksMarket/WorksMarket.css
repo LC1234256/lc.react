@@ -1,0 +1,277 @@
+/* src/pages/WorksMarket/WorksMarket.css */
+.works-market {
+    padding: 30px 0;
+    min-height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.page-header h2 {
+    font-size: 2.4rem;
+    color: #2d3748;
+    margin-bottom: 12px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    color: #718096;
+    margin: 0;
+    font-weight: 400;
+}
+
+.page-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+    gap: 20px;
+}
+
+.page-size-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.page-size-control label {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.page-size-input {
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    font-size: 1rem;
+    color: #4a5568;
+    transition: all 0.3s ease;
+    width: 100px;
+    text-align: center;
+}
+
+.page-size-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.page-size-input:hover {
+    border-color: #cbd5e0;
+}
+
+.page-size-input::placeholder {
+    color: #a0aec0;
+}
+
+.apply-btn {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.apply-btn:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.apply-btn:active {
+    transform: translateY(0);
+}
+
+.total-info {
+    font-size: 1rem;
+    color: #718096;
+    font-weight: 600;
+    background: #f7fafc;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.error-message {
+    background: #fed7d7;
+    color: #c53030;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #feb2b2;
+    text-align: center;
+}
+
+.loading {
+    text-align: center;
+    font-size: 1.3rem;
+    padding: 80px;
+    color: #718096;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+    margin: 20px 0;
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+    flex: 1;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .works-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .works-market {
+        padding: 25px 0;
+    }
+
+    .page-header {
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+
+    .page-header h2 {
+        font-size: 2.1rem;
+    }
+
+    .page-controls {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .works-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .page-header {
+        padding: 20px;
+    }
+
+    .page-header h2 {
+        font-size: 1.9rem;
+    }
+
+    .page-header p {
+        font-size: 1.1rem;
+    }
+
+    .page-controls {
+        flex-direction: column;
+        gap: 20px;
+        align-items: stretch;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .page-size-control {
+        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-size-input {
+        width: 80px;
+    }
+
+    .apply-btn {
+        width: 100%;
+        max-width: 200px;
+        margin: 0 auto;
+    }
+
+    .total-info {
+        align-self: center;
+        order: -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .works-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .works-market {
+        padding: 20px 0;
+        min-height: calc(100vh - 180px);
+    }
+
+    .page-header {
+        padding: 20px 15px;
+        margin-bottom: 25px;
+    }
+
+    .page-header h2 {
+        font-size: 1.7rem;
+    }
+
+    .page-controls {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .page-size-control {
+        gap: 10px;
+    }
+
+    .page-size-input {
+        width: 70px;
+        padding: 10px;
+    }
+
+    .apply-btn {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+
+    .loading {
+        padding: 40px 20px;
+        font-size: 1.1rem;
+    }
+}
